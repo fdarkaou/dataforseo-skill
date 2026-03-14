@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify shell syntax
+        run: bash -n seo.sh scripts/seo.sh
+      - name: Verify help output works without auth
+        run: ./seo.sh --help >/dev/null
